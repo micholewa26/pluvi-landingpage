@@ -1,0 +1,23 @@
+.pl-scan { display: flex; flex-direction: column; min-height: 100%; padding: 5cqw 4cqw 6cqw; font-size: 4cqw; letter-spacing: -.025em; }
+.pl-scan-close, .pl-scan-back, .pl-lamp, .pl-scan-again { border-radius: 100px; display: flex; align-items: center; justify-content: center; gap: 1.5cqw; background: white; font-weight: 600; min-height: 14cqw; }
+.pl-scan-close { width: 11cqw; min-height: 11cqw; box-shadow: 0 2px 9px #0001; }
+.pl-scan h3 { font-weight: 710; font-size: 8cqw; letter-spacing: -.05em; margin: 3cqw 0; }
+.pl-scan-camera { position: relative; display: grid; place-items: center; height: 102cqw; border-radius: 8cqw; background: #101013; color: white; overflow: hidden; box-shadow: 0 8px 18px #0002; }
+.pl-scan-camera.lit { background: radial-gradient(circle,#475449,#17171a 88%); }
+.pl-scan-frame { width: 57cqw; height: 57cqw; position: relative; display: grid; place-items: center; }
+.pl-scan-frame i { position: absolute; top: 0; left: 0; width: 14cqw; height: 14cqw; border-radius: 6cqw 0 0 0; border-top: 1.1cqw solid white; border-left: 1.1cqw solid white; }
+.pl-scan-frame i:nth-child(even) { left: auto; right: 0; transform: scaleX(-1); }
+.pl-scan-frame i:nth-child(3), .pl-scan-frame i:nth-child(4) { top: auto; bottom: 0; transform: scaleY(-1); }
+.pl-scan-frame i:nth-child(4) { transform: scale(-1); }
+.pl-scan-frame svg { width: 28cqw; height: 28cqw; opacity: .8; }
+.pl-scan-camera small { position: absolute; bottom: 5cqw; font-size: 3.6cqw; }
+.pl-scan p { color: #585b5d; font-size: 3.9cqw; line-height: 1.45; margin: 4cqw 1cqw; }
+.pl-scan-back, .pl-lamp { margin-top: auto; }
+.pl-lamp[aria-pressed=true], .pl-scan-back { color: white; background: #275d47; }
+.pl-scan-again { color: #275d47; background: transparent; }
+.pl-confirm { display: flex; gap: 3cqw; align-items: center; }
+.pl-confirm svg { flex: 0 0 14cqw; height: 14cqw; color: white; background: #275d47; padding: 3.5cqw; border-radius: 50%; }
+.pl-scan-details { background: white; border-radius: 5cqw; margin-top: 4cqw; padding-inline: 3.5cqw; }
+.pl-scan-details label { display: flex; gap: 2cqw; padding-block: 4cqw; justify-content: space-between; }
+.pl-scan-details label + label { border-top: 1px solid #eee; }
+.pl-scan-details input, .pl-scan-details select { color: #17191c; text-align: right; background: white; max-width: 62cqw; font-weight: 600; }
