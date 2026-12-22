@@ -1,13 +1,11 @@
 import {
   Activity,
-  BarChart3,
   CalendarCheck,
   Layers,
   MapPin,
   ShieldCheck,
   Smartphone,
   UserCheck,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -16,27 +14,22 @@ export const navLinks = [
   { label: "Start", href: "/" },
   { label: "O nas", href: "/o-nas" },
   { label: "System", href: "/system" },
-  { label: "Pompy", href: "/pompy" },
+  { label: "Aplikacja", href: "/aplikacja" },
+  { label: "Oferta", href: "/oferta" },
   { label: "Konfigurator", href: "/konfigurator" },
   { label: "Kontakt", href: "/kontakt" },
 ];
 
 export const hero = {
-  badge: "Nowa generacja systemów sterowania",
+  badge: "Technologia dla sadowników",
   titleLines: ["Chroń plony", "Nawadniaj mądrze", "Śpij spokojnie"],
   titleGradient: "Oszczędzaj czas i pieniądze",
   description1:
     "System ochrony antyprzymrozkowej i nawadniania w sadownictwie rozproszonym zawsze pod ręką!",
   description2:
-    "Zdalny start i stop pompy, pomiary oraz alerty w aplikacji. Mniej dojazdów, więcej kontroli nad instalacją.",
+    "Steruj pompą z telefonu i sprawdzaj ciśnienie wody. Jeśli podczas przymrozku pompa stanie, PLUVI obudzi Cię alarmem.",
   cta: "Dobierz swój zestaw",
 };
-
-export const heroStats: { value: string; label: string; icon: LucideIcon }[] = [
-  { value: "START / STOP", label: "ZDALNE STEROWANIE POMPĄ", icon: Zap },
-  { value: "POMIARY", label: "INFORMACJE O PRACY INSTALACJI", icon: Activity },
-  { value: "ALERTY", label: "POWIADOMIENIA W APLIKACJI", icon: BarChart3 },
-];
 
 export const valueSection = {
   heading: "Dlaczego nasz ",
@@ -48,12 +41,12 @@ export const valueCards: { icon: LucideIcon; title: string; desc: string }[] = [
   {
     icon: Activity,
     title: "Nadzór pracy urządzenia",
-    desc: "Sprawdzaj status pracy pompy i ciśnienie wody. Pomiary temperatury oraz wilgotności gleby dobierz jako dodatkowe wyposażenie zestawu.",
+    desc: "Sprawdzaj pracę pompy i ciśnienie wody. Z PLUVI Sensor odczytasz też temperaturę w sadzie lub wilgotność gleby.",
   },
   {
     icon: Layers,
-    title: "Spójny ekosystem",
-    desc: "Jeden sterownik dla pomp spalinowych typu GX, pomp głębinowych oraz indywidualnie integrowanych urządzeń.",
+    title: "Jeden sterownik do obu typów pomp",
+    desc: "PLUVI 3.3 obsługuje motopompy GX i pompy elektryczne, w tym głębinowe.",
   },
   {
     icon: Smartphone,
@@ -67,47 +60,14 @@ export const valueCards: { icon: LucideIcon; title: string; desc: string }[] = [
   },
 ];
 
-export const demoFeatures = [
-  {
-    icon: "💧",
-    title: "Ciśnienie wody",
-    desc: "Podgląd ciśnienia w instalacji i informacji o nieprawidłowej pracy pompy",
-  },
-  {
-    icon: "🌡️",
-    title: "Środowisko",
-    desc: "Opcjonalne pomiary: termometr suchy i mokry oraz wilgotność gleby",
-  },
-  {
-    icon: "⛽",
-    title: "Poziom paliwa",
-    desc: "W zestawach spalinowych: zbiornik 25 l z pomiarem poziomu paliwa",
-  },
-  {
-    icon: "📊",
-    title: "Stan urządzeń",
-    desc: "Informacje o pracy pomp i zdarzeniach w jednym widoku aplikacji",
-  },
-];
-
 export const moduleSection = {
-  sub: "Pompy spalinowe typu GX, pompy głębinowe oraz własne urządzenia. Wybierz urządzenie i dobierz czujniki w konfiguratorze.",
-  badge: "PLUVI",
-  title: "Sterownik PLUVI",
-  desc: "Sterownik PLUVI zapewnia procedurę startu i pomiar ciśnienia wody w instalacji pompy. W pompach głębinowych podłącza się go pomiędzy szafę sterującą a pompę. Zestawy spalinowe GX zawierają panel fotowoltaiczny 30 × 30 cm do ładowania akumulatora, regulator zintegrowany w sterowniku oraz zbiornik paliwa 25 l z pomiarem poziomu paliwa. Opcjonalnie dobierzesz pomiar wilgotności gleby oraz termometr suchy i mokry. Dla własnego urządzenia przygotowujemy indywidualną integrację.",
-  chips: [
-    "Start / Stop",
-    "Monitoring & nadzór",
-    "GX",
-    "Spalinowe: zbiornik 25 l + pomiar paliwa",
-    "Ciśnienie wody",
-    "Opcja: termometr suchy i mokry",
-    "Opcja: wilgotność gleby",
-  ],
+  sub: "Steruj pompą przy studni i sprawdzaj warunki w wybranej kwaterze sadu.",
+  controller: "Sterownik PLUVI 3.3 uruchamia i zatrzymuje pompę oraz mierzy ciśnienie wody. W zestawie GX sprawdzisz też poziom paliwa w zbiorniku. W wersji Electric sterownik łączymy przewodem ze skrzynką elektryczną pompy.",
+  sensor: "PLUVI Sensor działa samodzielnie lub z PLUVI GX. Możesz zamontować go na osobnym słupku, na przykład w kwaterze, w której najwcześniej pojawia się przymrozek. Dobierz moduł do rodzaju pomiaru.",
 };
 
 export const contactSection = {
-  sub: "Dobierz PLUVI do swojego gospodarstwa. Opisz pompę i instalację, a skontaktujemy się z Tobą, żeby ustalić zakres zestawu i indywidualną ofertę.",
+  sub: "Dobierz PLUVI do swojego gospodarstwa. Opisz swoją instalację lub napisz, co chcesz mierzyć. Ustalimy z Tobą zakres zestawu i przygotujemy ofertę.",
   benefits: [
     { icon: CalendarCheck, text: "Omówienie potrzeb Twojej instalacji" },
     { icon: UserCheck, text: "Kontakt bezpośrednio z zespołem PLUVI" },
@@ -136,4 +96,3 @@ export const incubation = {
   reportUrl: "https://edycja2.unicornhub.pl/2026/06/21/zobacz-co-dzialo-sie-na-demo-day/",
   funding: "PLUVI uczestniczyło w projekcie „Platforma Startowa Unicorn Hub – Edycja II”, współfinansowanym ze środków Unii Europejskiej w ramach programu Fundusze Europejskie dla Polski Wschodniej 2021–2027, Priorytet FEPW.01 Przedsiębiorczość i Innowacje, Działanie FEPW.01.01 Platformy startowe dla nowych pomysłów, Komponent I: Inkubacja – rozwój nowego pomysłu biznesowego.",
 };
-
