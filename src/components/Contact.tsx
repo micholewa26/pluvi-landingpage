@@ -9,6 +9,7 @@ import { configurationMessage } from "../data/configurator";
 const FORM_ENDPOINT = "https://serwer2614532.home.pl/formularz/send.php";
 
 const optionLabels: Record<string, string> = {
+  none: "Nie dotyczy",
   "1-3": "1–3",
   "4-10": "4–10",
   wiecej: "Więcej",
@@ -50,6 +51,11 @@ const labelClass = "block text-sm font-medium mb-1.5";
 
 const Contact = () => {
   const [params] = useSearchParams();
+  return <ContactForm key={params.toString()} params={params} />;
+};
+
+const ContactForm = ({ params }: { params: URLSearchParams }) => {
+  const sensorOnly = params.get("model") === "sensor";
   const configuredMessage = configurationMessage(params);
   const [form, setForm] = useState<FormState>(() => ({ ...initialForm, message: configuredMessage }));
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
@@ -68,7 +74,7 @@ const Contact = () => {
       e.email = "Wymagany e-mail lub telefon";
     if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       e.email = "Nieprawidłowy adres e-mail";
-    if (!form.pumpCount) e.pumpCount = "Wybierz ilość pomp";
+    if (!sensorOnly && !form.pumpCount) e.pumpCount = "Wybierz liczbę pomp";
     if (!form.application) e.application = "Wybierz zastosowanie";
     if (!form.cropType) e.cropType = "Wybierz rodzaj uprawy";
     if (form.cropType === "inne" && !form.cropTypeOther.trim())
@@ -92,7 +98,7 @@ const Contact = () => {
           name: form.name,
           email: form.email,
           phone: form.phone,
-          pumpCount: optionLabels[form.pumpCount] ?? form.pumpCount,
+          pumpCount: sensorOnly ? "Nie dotyczy" : optionLabels[form.pumpCount] ?? form.pumpCount,
           application: optionLabels[form.application] ?? form.application,
           cropType: optionLabels[form.cropType] ?? form.cropType,
           cropTypeOther: form.cropTypeOther,
@@ -116,7 +122,7 @@ const Contact = () => {
           <h1 className="font-display text-3xl md:text-4xl font-bold mb-4">
             Skontaktuj się <span className="text-gradient">z nami</span>
           </h1>
-          <p className="text-muted-foreground text-lg">{contactSection.sub}</p>
+          <p className="text-muted-foreground text-lg">{sensorOnly ? "Opisz, co i gdzie chcesz mierzyć. Dobierzemy moduły PLUVI Sensor do Twojego gospodarstwa." : contactSection.sub}</p>
         </div>
 
         <div className="grid lg:grid-cols-5 gap-12 max-w-5xl mx-auto">
@@ -131,7 +137,7 @@ const Contact = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                {configuredMessage && <div className="rounded-lg bg-accent/10 p-4 text-sm"><p className="font-semibold mb-2">Twój zestaw jest już w wiadomości poniżej.</p><Link className="underline underline-offset-4" to={`/konfigurator?${params.toString()}`}>Wróć do konfiguracji</Link></div>}
+                {configuredMessage && <div className="rounded-lg bg-accent/10 p-4 text-sm"><p className="font-semibold mb-2">Szczegóły Twojego wyboru są już w treści wiadomości.</p><Link className="underline underline-offset-4" to={`/konfigurator?${params.toString()}`}>Wróć do konfiguracji</Link></div>}
                 {/* Honeypot antyspamowy — pole niewidoczne dla ludzi. */}
                 <input
                   type="text"
@@ -190,9 +196,9 @@ const Contact = () => {
                   * Wymagany e-mail lub telefon
                 </p>
 
-                <div>
+                {!sensorOnly && <div>
                   <label htmlFor="pumpCount" className={labelClass}>
-                    Ilość pomp *
+                    Liczba pomp *
                   </label>
                   <select
                     id="pumpCount"
@@ -201,14 +207,16 @@ const Contact = () => {
                     onChange={(e) => set("pumpCount", e.target.value)}
                   >
                     <option value="" disabled>
-                      Wybierz ilość
+                      Wybierz liczbę
                     </option>
+                    {(!configuredMessage || params.get("model") === "custom") &&
+                      <option value="none">Bez pompy</option>}
                     <option value="1-3">1–3</option>
                     <option value="4-10">4–10</option>
                     <option value="wiecej">Więcej</option>
                   </select>
                   {errors.pumpCount && <p className="text-xs mt-1 text-red-600">{errors.pumpCount}</p>}
-                </div>
+                </div>}
 
                 <div>
                   <label htmlFor="application" className={labelClass}>
@@ -223,6 +231,7 @@ const Contact = () => {
                     <option value="" disabled>
                       Wybierz zastosowanie
                     </option>
+                    <option value="Pomiary w sadzie">Pomiary w sadzie</option>
                     <option value="ochrona-antyprzymrozkowa">Ochrona antyprzymrozkowa</option>
                     <option value="systemy-nawadniania">Systemy nawadniania</option>
                     <option value="inne">Inne</option>

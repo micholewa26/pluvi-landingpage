@@ -45,7 +45,8 @@ const Footer = () => (
           <div className="space-y-2 text-sm">
             <Link to="/o-nas" className="block text-secondary-foreground/70 hover:text-white">O nas</Link>
             <Link to="/system" className="block text-secondary-foreground/70 hover:text-white">System PLUVI</Link>
-            <Link to="/pompy" className="block text-secondary-foreground/70 hover:text-white">Pompy i urządzenia</Link>
+            <Link to="/aplikacja" className="block text-secondary-foreground/70 hover:text-white">Aplikacja PLUVI</Link>
+            <Link to="/oferta" className="block text-secondary-foreground/70 hover:text-white">Rozwiązania PLUVI</Link>
             <Link to="/konfigurator" className="block text-secondary-foreground/70 hover:text-white">Konfigurator zestawu</Link>
             <Link to="/kontakt" className="block text-secondary-foreground/70 hover:text-white">Zapytaj o zestaw</Link>
             <Link

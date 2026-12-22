@@ -1,7 +1,8 @@
 # PLUVI — strona internetowa
 
-React, TypeScript i Vite. Podstrony: /, /o-nas, /system, /pompy, /konfigurator,
-/kontakt, /polityka-prywatnosci i /regulamin.
+Strona używa React, TypeScript i Vite. Oferta jest dostępna pod adresem /oferta
+oraz pod poprzednim adresem /pompy. Pozostałe podstrony to /, /o-nas, /system, /aplikacja,
+/konfigurator, /kontakt, /polityka-prywatnosci i /regulamin.
 
 ## Lokalnie (PowerShell)
 
@@ -26,22 +27,43 @@ Lokalna kontrola paczki dla domeny głównej:
 
 ## Edycja
 
-- Treści i dane firmy: src/data/content.ts.
-- Typy pomp, skład zestawów i wiadomość do kontaktu: src/data/configurator.ts.
-- O nas: src/pages/About.tsx, src/about.css.
-- Konfigurator: src/pages/Configurator.tsx, src/components/ProductStage.tsx, src/configurator.css.
-- Film otwarcia: public/videos/hero.mp4.
+- W src/data/content.ts znajdziesz dane firmy i nawigację.
+- Stronę główną i opis systemu znajdziesz w src/pages/Home.tsx i src/pages/System.tsx.
+- Katalog, porównanie i szczegóły produktów są w src/components/Applications.tsx. Wygląd określa src/offer.css.
+- Interaktywny podgląd na /aplikacja i /system korzysta z src/components/AppDemo.tsx oraz src/components/demo/. Zmiany odczytów, ustawień i planu są lokalne i nie są zapisywane po opuszczeniu widoku.
+- W src/data/configurator.ts znajdziesz warianty, wyposażenie i treść zapytania.
+- Konfigurator korzysta z src/pages/Configurator.tsx, src/components/ProductStage.tsx i src/configurator.css.
+- Podstronę o firmie edytuj w src/pages/About.tsx i src/about.css.
 
-Konfigurator zachowuje wybór w parametrach URL. GX 160/GX 270 obejmują zbiornik
-25 l z pomiarem paliwa; wariant elektryczny pokazuje osobny sterownik między szafą
-a pompą. Własne urządzenie ma indywidualny zakres integracji. Dodatkowe pomiary
-do pomp: wilgotność gleby oraz termometr suchy i mokry.
+Konfigurator zachowuje wybór w adresie. PLUVI GX i PLUVI Electric korzystają ze
+sterownika PLUVI 3.3. W wersji Electric łączy się on ze skrzynką elektryczną pompy.
+PLUVI Sensor działa samodzielnie lub z GX. Dostępne są cztery warianty pomiarowe
+(ciśnienie wody, temperatura, termometr suchy i mokry oraz wilgotność gleby).
+Każdy parametr measure dodaje jeden moduł. Osobny link prowadzi do zapytania
+o integrację innego urządzenia.
 
-Scena to kompozycja 2.5D z animowanymi grafikami, nie model CAD. Render pompy
-spalinowej jest wspólny dla GX 160/GX 270. Grafiki są poglądowe.
-Pochodzenie i prompty ImageGen zapisano w docs/configurator-assets.json
-oraz docs/electric-pluvi-asset.json. Strona korzysta z plików WebP w
-public/images/configurator/ i zdjęć w src/assets/.
+Na stronie głównej odtwarzany jest nowy montaż oryginalnego filmu PLUVI.
+W public/videos znajdują się sad.mp4 i pionowy sad-mobile.mp4. Komponent
+Hero korzysta z public/images/oferta/poster.webp, kiedy odtwarzanie jest
+wyłączone. Automatycznie zatrzymuje film po przewinięciu strony albo ukryciu
+karty i respektuje preferencję ograniczenia ruchu.
+
+Przycisk „Obejrzyj film” otwiera minutowy spot z lektorem i opcjonalnymi
+polskimi napisami. Film pobiera się po kliknięciu. Przy podmianie nagrania
+zaktualizuj public/videos/pluvi-60s.mp4 oraz public/videos/pluvi-60s.vtt.
+
+Przykładowe ścieżki do sprawdzenia po kompilacji
+
+- /aplikacja
+
+- /oferta?produkt=electric
+- /konfigurator?model=sensor&measure=temperature
+- /konfigurator?model=gx&measure=dry-wet&measure=soil
+- /konfigurator?model=custom
+
+Wizualizacje w public/images/oferta/ powstały na podstawie modeli obudów,
+zdjęć z sadu i wizualizacji produktu. Pokazują przykładowy montaż. Podgląd
+linku korzysta z public/pluvi-oferta.jpg.
 
 Formularz wysyła dane dopiero po zatwierdzeniu przez użytkownika do istniejącego
 endpointu PHP na home.pl. Konfigurator oraz prezentacja aplikacji nie łączą się

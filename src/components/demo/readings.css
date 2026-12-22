@@ -1,0 +1,127 @@
+.rd-screen {
+  --rd-paper: #fff;
+  --rd-ink: #0b0b0d;
+  --rd-muted: #606068;
+  --rd-line: #eeeef0;
+  min-height: 100%;
+  padding: 3cqw 4cqw 6cqw;
+  color: var(--rd-ink);
+  background: #f2f2f7;
+  font-size: 4cqw;
+  font-weight: 450;
+  line-height: 1.28;
+  text-align: left;
+  letter-spacing: -.025em;
+}
+.rd-screen.rd-dark {
+  --rd-paper: #1d1d1f;
+  --rd-ink: #fff;
+  --rd-muted: #b6b6bf;
+  --rd-line: #353537;
+  background: #000;
+}
+.rd-screen button { color: inherit; letter-spacing: inherit; }
+.rd-screen button:focus-visible { outline: 2px solid #5997e0; outline-offset: -2px; }
+.rd-screen button:active { opacity: .68; }
+.rd-screen b { font-weight: 620; }
+.rd-screen small, .rd-screen p { color: var(--rd-muted); }
+.rd-screen small { display: block; font-size: 3.65cqw; }
+.rd-screen .rd-back {
+  display: flex;
+  align-items: center;
+  height: 11.5cqw;
+  font-size: 4.45cqw;
+  color: #295844;
+  gap: 1cqw;
+  margin-left: -.6cqw;
+}
+.rd-screen.rd-dark .rd-back { color: #fff; }
+.rd-back svg { width: 5.2cqw; height: 5.2cqw; }
+.rd-screen h3 {
+  font-size: 8.15cqw;
+  font-weight: 710;
+  letter-spacing: -.05em;
+  line-height: 1.2;
+  margin: 1.7cqw 1cqw 0;
+}
+.rd-screen > p { font-size: 4.25cqw; margin: .15cqw 1cqw 0; }
+.rd-screen > h4 { font-size: 5cqw; font-weight: 680; margin: 3.8cqw 1cqw 1.8cqw; }
+.rd-card {
+  margin-top: 2.4cqw;
+  padding: 0 4cqw;
+  background: var(--rd-paper);
+  border-radius: 6cqw;
+}
+.rd-history { padding-block: 3.6cqw; border-radius: 7.5cqw; box-shadow: 0 2cqw 4cqw #0000000a; }
+.rd-trend { display: flex; align-items: center; gap: 3cqw; }
+.rd-trend > div { color: var(--rd-ink); }
+.rd-trend strong, .rd-alert strong {
+  display: block;
+  font-size: 15.7cqw;
+  line-height: 1.07;
+  font-weight: 300;
+  letter-spacing: -.065em;
+}
+.rd-range {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background: #eeeef0;
+  padding: 1cqw;
+  margin: 2.2cqw 0 1.7cqw;
+  border-radius: 3.5cqw;
+  color: var(--rd-ink);
+}
+.rd-range button { border-radius: 2.7cqw; min-height: 9.5cqw; font-weight: 600; font-size: 3.85cqw; }
+.rd-range button[aria-pressed=true] { background: white; box-shadow: 0 .4cqw 1.7cqw #0002; }
+.rd-graph { width: 100%; display: block; fill: #696973; font-size: 8px; }
+.rd-rows { border-radius: 5.4cqw; }
+.rd-rows > * {
+  width: 100%;
+  min-height: 12.2cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  font-size: 4cqw;
+  text-align: left;
+}
+.rd-rows > * + * { border-top: 1px solid var(--rd-line); }
+.rd-rows span { display: inline-flex; align-items: center; gap: 1cqw; color: #2b5847; font-size: 3.7cqw; }
+.rd-rows svg { width: 3.6cqw; height: 3.6cqw; color: #929298; }
+.rd-dark .rd-rows span { color: var(--rd-muted); }
+.rd-dark .rd-rows span::before { content: ""; height: 1.8cqw; width: 1.8cqw; background: #42bb77; border-radius: 50%; }
+.rd-alert { padding: 5.5cqw 5cqw 2cqw; margin-top: 4cqw; border-radius: 7.5cqw; }
+.rd-alert > span { display: block; font-size: 4cqw; color: var(--rd-muted); }
+.rd-alert strong { margin: .7cqw 0; font-size: 17cqw; }
+.rd-alert p { font-size: 3.75cqw; }
+.rd-alert button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid var(--rd-line);
+  margin-top: 3.4cqw;
+  min-height: 17.8cqw;
+  font-size: 4.2cqw;
+}
+.rd-alert i { padding: .8cqw; border-radius: 5cqw; background: #57575a; width: 15cqw; }
+.rd-alert i::after { display: block; content: ""; width: 6.8cqw; height: 6.8cqw; border-radius: 50%; background: #fff; }
+.rd-alert [aria-checked=true] i { background: #3aab72; }
+.rd-alert [aria-checked=true] i::after { margin-left: auto; }
+.rd-trigger { padding: 3.8cqw 4.5cqw; margin-block: 3.7cqw; }
+.rd-trigger h4 { font-weight: 630; font-size: 3.9cqw; }
+.rd-trigger div { margin-top: 2.5cqw; display: flex; align-items: center; justify-content: space-between; }
+.rd-trigger output { font-size: 9.2cqw; font-weight: 650; letter-spacing: -.05em; }
+.rd-trigger button, .rd-to-pump {
+  background: #2c2c2e;
+  height: 13.4cqw;
+  border-radius: 10cqw;
+  display: grid;
+  place-items: center;
+}
+.rd-trigger button { width: 13.4cqw; }
+.rd-trigger button:disabled { opacity: .38; cursor: default; }
+.rd-trigger svg { width: 5.7cqw; height: 5.7cqw; }
+.rd-to-pump { margin-top: 3.6cqw; width: 100%; font-size: 4.5cqw; font-weight: 650; }
+.rd-screen .rd-note { margin-top: 4.4cqw; font-size: 3.7cqw; line-height: 1.38; }
